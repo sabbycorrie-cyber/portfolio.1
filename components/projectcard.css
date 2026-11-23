@@ -1,0 +1,16 @@
+/* Project card */
+.project-card {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.project-image {
+    width: 100%;
+    display: block;
+}
+
+.project-body {
+    padding: 20px;
+}
