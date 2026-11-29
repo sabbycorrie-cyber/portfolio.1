@@ -1,14 +1,33 @@
-body {
+* {
+    box-sizing: border-box;
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f4f4;
+    padding: 0;
 }
+
+body {
+    background-color: rgb(150, 97, 143);
+    color: #ffffff;
+    font-family: "Fredoka", sans-serif;
+    line-height: 1.6;
+}
+
+/* Projects page */
 
 .projects-page {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 40px 20px;
+    padding: 60px 20px;
 }
+
+.projects-page h1 {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgb(110, 5, 110);
+    margin-bottom: 32px;
+}
+
+/* Project grid */
 
 .project-grid {
     display: grid;
