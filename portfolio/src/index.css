@@ -34,3 +34,30 @@ body {
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 24px;
 }
+
+/* Pages */
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+/* Preview button */
+
+.preview-btn {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px 20px;
+    margin-bottom: 32px;
+    background-color: #ffffff;
+    color: rgb(110, 5, 110);
+    border: 2px solid rgb(110, 5, 110);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.preview-btn:hover {
+    background-color: rgb(231, 169, 223);
+}
