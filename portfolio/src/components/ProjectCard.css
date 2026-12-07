@@ -67,3 +67,14 @@
     color: rgb(231, 169, 223);
     border-bottom-color: rgb(231, 169, 223);
 }
+
+/* Clickable card */
+
+.project-card {
+    cursor: pointer;
+}
+
+.project-more {
+    font-weight: 600;
+    color: rgb(110, 5, 110);
+}
