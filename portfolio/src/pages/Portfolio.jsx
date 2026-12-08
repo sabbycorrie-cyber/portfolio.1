@@ -48,6 +48,23 @@ function Portfolio() {
     /* The project that was clicked (null = no popup) */
     const [selectedProject, setSelectedProject] = useState(null);
 
+    /* What the user types in the search bar */
+    const [searchTerm, setSearchTerm] = useState("");
+
+    /* Search: keep projects whose name OR one of their techs matches */
+    const search = searchTerm.toLowerCase().trim();
+
+    const filteredProjects = projects.filter((project) => {
+        const nameMatch = project.name.toLowerCase().includes(search);
+
+        // split turns "JavaScript, HTML, CSS" into ["JavaScript", "HTML", "CSS"]
+        const techMatch = project.tech
+            .split(", ")
+            .some((tech) => tech.toLowerCase().includes(search));
+
+        return nameMatch || techMatch;
+    });
+
     /* Render portfolio page */
     return (
         <main className="projects-page">
@@ -58,19 +75,35 @@ function Portfolio() {
                 {showProjects ? "Hide projects" : "Preview projects"}
             </button>
 
-            {/* One card per project in the array */}
             {showProjects && (
-                <div className="project-grid">
-                    {projects.map((project) => (
-                        <ProjectCard
-                            key={project.name}
-                            name={project.name}
-                            screenshot={project.screenshot}
-                            tech={project.tech}
-                            onClick={() => setSelectedProject(project)}
-                        />
-                    ))}
-                </div>
+                <>
+                    {/* Search bar */}
+                    <input
+                        className="search-bar"
+                        type="text"
+                        placeholder="Search by name or tech, e.g. ATM or CSS"
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+
+                    {/* One card per project that matches the search */}
+                    <div className="project-grid">
+                        {filteredProjects.map((project) => (
+                            <ProjectCard
+                                key={project.name}
+                                name={project.name}
+                                screenshot={project.screenshot}
+                                tech={project.tech}
+                                onClick={() => setSelectedProject(project)}
+                            />
+                        ))}
+                    </div>
+
+                    {/* Message when nothing matches */}
+                    {filteredProjects.length === 0 && (
+                        <p className="no-results">No projects match "{searchTerm}".</p>
+                    )}
+                </>
             )}
 
             {/* Popup for the clicked project */}
