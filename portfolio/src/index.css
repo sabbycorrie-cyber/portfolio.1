@@ -61,3 +61,30 @@ body {
 .preview-btn:hover {
     background-color: rgb(231, 169, 223);
 }
+
+/* Search bar */
+
+.search-bar {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    font-family: inherit;
+    font-size: 16px;
+    padding: 10px 14px;
+    margin-bottom: 24px;
+    color: #2b1a2a;
+    background-color: #ffffff;
+    border: 2px solid rgb(110, 5, 110);
+    border-radius: 4px;
+}
+
+.search-bar:focus {
+    outline: 3px solid rgb(231, 169, 223);
+}
+
+/* No results message */
+
+.no-results {
+    font-size: 18px;
+    font-weight: 600;
+}
